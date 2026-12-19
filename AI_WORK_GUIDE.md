@@ -26,7 +26,7 @@ AutoPrisonerManagerLogic은 플레이어 정착지의 수감 폰을 검사한다
 - 정신 상태가 아니고 출혈률이 0.001 미만이면 기본 12점
 - 해당 폰이 세력 지도자면 추가 40점
 - mindState.timesGuestTendedToByPlayer를 최대 10점까지 추가
-- 예상 점수가 양수이고 Faction.TryAffectGoodwillWith의 거부 조건에 해당하지 않으며 현재 우호도가 100 미만일 때 대상이 된다.
+- 예상 점수가 양수이고 Faction.TryAffectGoodwillWith의 거부 조건에 해당하지 않으며 현재 우호도가 100 미만일 때 대상이 된다. 정착지 공격 여부를 확인할 수 없는 경우는 안전하게 석방 후보에서 제외한다.
 
 실제 기본 게임의 보상은 Pawn이 Released 상태로 안전하게 맵을 떠날 때 적용된다. 모드는 GuestTracker의 interactionMode를 PrisonerInteractionModeDefOf.Release로 변경해 기본 WorkGiver_Warden_ReleasePrisoner 작업을 사용한다.
 
@@ -71,6 +71,7 @@ Auto Seller Plus/Auto Seller는 필수 의존성이지만 거래 메서드는 �
 - 우호도 검사 시 원래 세력과 HostFaction의 방향을 혼동하지 않는다. 기본 게임은 member.Faction에서 member.HostFaction으로 우호도를 변경한다.
 - Auto Seller 거래를 실행하기 전에 Release 폰을 ASTrade.SetTradables 단계에서 제외한다. 거래가 완료된 뒤 ResolveTrade에서만 차단하면 결제 통화가 남을 수 있다.
 - Auto Seller의 ASTrade.CreateTrade는 현재 규칙 전체를 실행한다. 임의로 호출 범위를 늘리거나 규칙 데이터의 의미를 변경하지 않는다.
+- 설정의 Auto Seller 직접 거래 보조 토글은 Auto Seller AI가 꺼져 있을 때만 영향을 준다. Auto Seller AI가 켜져 있으면 원본 WorkGiver/JobDriver가 계속 작동하므로, 판매를 완전히 중단하려면 Auto Seller 자체 AI도 끈다.
 - Auto Seller의 리플렉션 대상 이름/시그니처를 바꾸기 전에 현재 Auto-Seller-Plus-By-Lilly 및 AutoSell 저장소 소스를 다시 확인한다.
 - MapComponentTick은 플레이어 소유 정착지 맵에서만 처리한다.
 - 소스에서 컴파일 가능해 보이는 것과 실제 RimWorld 1.7 빌드/런타임 검증은 구분한다.
