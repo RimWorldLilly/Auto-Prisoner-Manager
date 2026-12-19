@@ -205,15 +205,18 @@ internal static class AutoSellerIntegration
         foreach (Tradeable tradeable in __0)
         {
             Pawn? prisoner = tradeable?.AnyThing as Pawn;
-            if (prisoner == null ||
-                tradeable.CountToTransfer >= 0 ||
-                !AutoPrisonerManagerLogic.ShouldProtectFromAutoSale(prisoner))
+            if (prisoner == null || !prisoner.IsPrisonerOfColony || tradeable.CountToTransfer >= 0)
             {
                 continue;
             }
 
-            tradeable.AdjustTo(0);
-            changed = true;
+            // The setting controls prisoner selling through both Auto Seller's AI and the direct fallback.
+            if (!AutoPrisonerManagerMod.Settings.EnableAutoSeller ||
+                AutoPrisonerManagerLogic.ShouldProtectFromAutoSale(prisoner))
+            {
+                tradeable.AdjustTo(0);
+                changed = true;
+            }
         }
 
         if (changed)

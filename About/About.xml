@@ -14,7 +14,7 @@ Features:
 - Accounts for the base-game release goodwill calculation, faction restrictions, current goodwill cap, faction leader bonus, health/bleeding state, and player tending.
 - Keeps prisoners with no release goodwill in custody and uses the existing Auto Seller trading rules when a valid trader is available.
 - Uses Auto Seller's original AI workers when its AI option is enabled; otherwise the optional direct-trade fallback can invoke the configured rules by reflection.
-- The direct-trade fallback setting does not disable Auto Seller's own AI workers.
+- Disabling automatic selling blocks prisoner sales through both Auto Seller AI and the direct-trade fallback without disabling ordinary item sales.
 - Prevents Auto Seller from selling prisoners already designated for release.
 
 Requirements: RimWorld 1.7, Harmony, Auto Seller, and Auto Seller Plus By Lilly.
@@ -30,6 +30,7 @@ Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
 - 기본 게임의 건강 상태, 출혈, 정신 상태, 세력 지도자, 플레이어 치료 횟수 및 우호도 제한 반영
 - 석방 우호도가 없는 포로는 수감 상태를 유지하고 거래 가능한 상인이 있을 때 Auto Seller 규칙으로 판매 시도
 - Auto Seller AI 설정이 켜져 있으면 원본 AI 작업 흐름을 사용하고, 꺼져 있으면 직접 거래 보조 설정에 따라 리플렉션 기반 거래 시도
+- 자동 판매를 끄면 Auto Seller AI와 직접 거래 보조 모두에서 포로 판매만 차단하고 일반 물품 거래는 유지
 - 직접 거래 보조 설정은 Auto Seller 자체 AI를 끄지 않으며, 원본 AI가 켜져 있으면 계속 작동
 - 석방 대상으로 지정된 포로가 Auto Seller에게 판매되지 않도록 보호
 
@@ -55,5 +56,5 @@ Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.4</modVersion>
+  <modVersion>1.1.16</modVersion>
 </ModMetaData>

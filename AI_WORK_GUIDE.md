@@ -71,7 +71,7 @@ Auto Seller Plus/Auto Seller는 필수 의존성이지만 거래 메서드는 �
 - 우호도 검사 시 원래 세력과 HostFaction의 방향을 혼동하지 않는다. 기본 게임은 member.Faction에서 member.HostFaction으로 우호도를 변경한다.
 - Auto Seller 거래를 실행하기 전에 Release 폰을 ASTrade.SetTradables 단계에서 제외한다. 거래가 완료된 뒤 ResolveTrade에서만 차단하면 결제 통화가 남을 수 있다.
 - Auto Seller의 ASTrade.CreateTrade는 현재 규칙 전체를 실행한다. 임의로 호출 범위를 늘리거나 규칙 데이터의 의미를 변경하지 않는다.
-- 설정의 Auto Seller 직접 거래 보조 토글은 Auto Seller AI가 꺼져 있을 때만 영향을 준다. Auto Seller AI가 켜져 있으면 원본 WorkGiver/JobDriver가 계속 작동하므로, 판매를 완전히 중단하려면 Auto Seller 자체 AI도 끈다.
+- EnableAutoSeller가 false이면 SetTradables Postfix에서 모든 수감 폰 판매를 차단해 Auto Seller 자체 AI와 직접 거래 보조 모두를 제어한다. 일반 물품 거래는 그대로 둔다.
 - Auto Seller의 리플렉션 대상 이름/시그니처를 바꾸기 전에 현재 Auto-Seller-Plus-By-Lilly 및 AutoSell 저장소 소스를 다시 확인한다.
 - MapComponentTick은 플레이어 소유 정착지 맵에서만 처리한다.
 - 소스에서 컴파일 가능해 보이는 것과 실제 RimWorld 1.7 빌드/런타임 검증은 구분한다.

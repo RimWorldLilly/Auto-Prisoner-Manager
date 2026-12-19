@@ -38,7 +38,7 @@ Auto Seller Plus By Lilly를 통해 Auto Seller가 함께 설치되므로, 세 �
 - 우호도 보상 가능 포로 자동 석방
 - Auto Seller AI가 꺼져 있을 때 우호도 보상 불가 포로의 직접 거래 보조
 
-판매 여부와 판매 수량은 Auto Seller에 설정된 정착지 규칙을 따릅니다. Auto Seller 규칙에서 포로 필터를 사용하고 실제 판매 수량을 설정해야 합니다. 이 모드의 자동 판매 설정은 Auto Seller 자체 AI가 꺼져 있을 때 사용하는 직접 거래 보조 기능만 켜고 끕니다. Auto Seller 자체 AI가 켜져 있으면 원본 Auto Seller 작업자가 계속 작동합니다.
+판매 여부와 판매 수량은 Auto Seller에 설정된 정착지 규칙을 따릅니다. Auto Seller 규칙에서 포로 필터를 사용하고 실제 판매 수량을 설정해야 합니다. 모드 옵션에서 자동 판매를 끄면 Auto Seller의 자체 AI와 이 모드의 직접 거래 보조 모두에서 포로 판매를 차단합니다. 다른 일반 물품의 Auto Seller 거래에는 영향을 주지 않습니다.
 
 ## 동작 주기와 주의사항
 
