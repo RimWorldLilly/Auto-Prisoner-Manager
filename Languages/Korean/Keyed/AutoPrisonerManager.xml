@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <APM_SettingsCategory>포로 자동 관리</APM_SettingsCategory>
+  <APM_EnableGoodwillRelease>석방 우호도를 얻을 수 있는 포로 자동 석방</APM_EnableGoodwillRelease>
+  <APM_EnableAutoSeller>석방 우호도가 없는 포로를 Auto Seller로 자동 판매</APM_EnableAutoSeller>
+  <APM_SettingsExplanation>석방은 기본 간수 작업으로 진행되며 포로가 안전하게 맵을 떠날 때 우호도가 반영됩니다. 판매는 현재 Auto Seller 규칙을 사용하므로 포로 판매 규칙과 거래 가능한 상인이 필요합니다.</APM_SettingsExplanation>
+</LanguageData>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Auto Prisoner Manager</name>
+  <packageId>lilly.autoprisonermanager</packageId>
+  <author>Lilly</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Automatically manages captured prisoners by prioritizing releases that can improve faction goodwill, then using Auto Seller rules for prisoners that provide no goodwill.
+
+Features:
+- Automatically changes a captured prisoner's interaction mode to Release when releasing that prisoner can still increase goodwill with its original faction.
+- Handles one goodwill-release candidate per faction at a time, then checks again after the prisoner actually leaves the map.
+- Accounts for the base-game release goodwill calculation, faction restrictions, current goodwill cap, faction leader bonus, health/bleeding state, and player tending.
+- Keeps prisoners with no release goodwill in custody and uses the existing Auto Seller trading rules when a valid trader is available.
+- Uses Auto Seller's original AI workers when its AI option is enabled; otherwise attempts a guarded reflection-based trade.
+- Prevents Auto Seller from selling prisoners already designated for release.
+
+Requirements: RimWorld 1.7, Harmony, Auto Seller, and Auto Seller Plus By Lilly.
+
+Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
+
+한국어:
+포획한 포로를 자동 관리합니다. 석방으로 원래 세력의 우호도를 올릴 수 있는 포로는 우선 석방 처우로 변경하고, 우호도 보상이 없는 포로는 Auto Seller의 기존 규칙을 사용해 판매를 시도합니다.
+
+주요 기능:
+- 원래 세력과 플레이어 사이에 석방 우호도 증가가 가능한 포로를 자동으로 석방 처우로 변경
+- 실제 석방과 우호도 반영 후 다음 포로를 평가해 세력별 과잉 석방 방지
+- 기본 게임의 건강 상태, 출혈, 정신 상태, 세력 지도자, 플레이어 치료 횟수 및 우호도 제한 반영
+- 석방 우호도가 없는 포로는 수감 상태를 유지하고 거래 가능한 상인이 있을 때 Auto Seller 규칙으로 판매 시도
+- Auto Seller AI 설정이 켜져 있으면 원본 AI 작업 흐름을 사용하고, 꺼져 있으면 리플렉션 기반 거래 시도
+- 석방 대상으로 지정된 포로가 Auto Seller에게 판매되지 않도록 보호
+
+필요 모드: RimWorld 1.7, Harmony, Auto Seller, Auto Seller Plus By Lilly.
+
+소스: https://github.com/RimWorldLilly/Auto-Prisoner-Manager</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>Supes.AutoSeller.Core</packageId>
+      <displayName>Auto Seller</displayName>
+    </li>
+    <li>
+      <packageId>lilly.autosellerplus</packageId>
+      <displayName>Auto Seller Plus By Lilly</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Supes.AutoSeller.Core</li>
+    <li>lilly.autosellerplus</li>
+  </loadAfter>
+  <modVersion>1.1.2</modVersion>
+</ModMetaData>
