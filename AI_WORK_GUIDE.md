@@ -13,7 +13,7 @@
 - Namespace: AutoPrisonerManager
 - Harmony ID: lilly.autoprisonermanager
 - 핵심 의존성: Harmony, Auto Seller, Auto Seller Plus By Lilly
-- 초기 구현 버전: 1.1.2
+- 현재 모드 버전: 1.1.4
 
 ## 2. 핵심 동작
 
