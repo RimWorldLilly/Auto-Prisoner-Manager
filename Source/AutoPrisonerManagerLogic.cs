@@ -135,9 +135,9 @@ internal static class AutoPrisonerManagerLogic
         catch (Exception exception)
         {
             Log.ErrorOnce(
-                "[Auto Prisoner Manager] Failed to check settlement-attack goodwill restriction: " + exception,
+                "[Auto Prisoner Manager] Failed to check settlement-attack goodwill restriction; goodwill release is being skipped: " + exception,
                 17382041);
-            return false;
+            return true;
         }
     }
 }
