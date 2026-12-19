@@ -2,6 +2,6 @@
 <LanguageData>
   <APM_SettingsCategory>Auto Prisoner Manager</APM_SettingsCategory>
   <APM_EnableGoodwillRelease>Automatically set prisoners to Release when release can increase faction goodwill</APM_EnableGoodwillRelease>
-  <APM_EnableAutoSeller>Use Auto Seller to sell prisoners that cannot provide release goodwill</APM_EnableAutoSeller>
+  <APM_EnableAutoSeller>Enable direct Auto Seller trade fallback when Auto Seller AI is disabled</APM_EnableAutoSeller>
   <APM_SettingsExplanation>Release uses the normal warden job and goodwill is applied when the prisoner safely leaves the map. Sale uses the current Auto Seller rules and requires a matching prisoner rule and an available trader.</APM_SettingsExplanation>
 </LanguageData>
