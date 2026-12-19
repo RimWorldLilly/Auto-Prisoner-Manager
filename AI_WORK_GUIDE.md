@@ -13,7 +13,7 @@
 - Namespace: AutoPrisonerManager
 - Harmony ID: lilly.autoprisonermanager
 - 핵심 의존성: Harmony, Auto Seller, Auto Seller Plus By Lilly
-- 현재 모드 버전: 1.1.4
+- 현재 모드 버전: 1.1.17
 
 ## 2. 핵심 동작
 
@@ -45,7 +45,16 @@ AutoPrisonerManagerMapComponent는 250틱마다 다음을 검사한다.
 
 ASTrade.CreateTrade는 Auto Seller의 현재 정착지 규칙 전체를 처리한다. 이 경로는 포로 판매 외의 기존 판매 규칙도 실행할 수 있으므로, 사용자의 Auto Seller 규칙을 임의로 수정하거나 좁히지 않는다.
 
-### 2.3 외부 API 방어
+### 2.3 RimWorld 1.7 GuestTracker API
+
+RimWorld 1.7의 `Pawn_GuestTracker.interactionMode`는 private 필드이므로 직접 읽거나 쓸 수 없다.
+
+- 현재 단일 처우는 읽기 전용 공개 속성 `ExclusiveInteractionMode`로 확인한다.
+- 처우 변경은 공개 메서드 `SetExclusiveInteraction(PrisonerInteractionModeDef)`를 호출한다.
+- Release 여부 비교는 `ExclusiveInteractionMode == PrisonerInteractionModeDefOf.Release` 또는 필요한 경우 `IsInteractionEnabled(...)`를 사용한다.
+- private backing field에 대한 리플렉션이나 직접 접근으로 우회하지 않는다.
+
+### 2.4 외부 API 방어
 
 Auto Seller Plus/Auto Seller는 필수 의존성이지만 거래 메서드는 내부 메서드다. 직접 컴파일 참조하지 않고 런타임 리플렉션으로 메서드와 ASMapComp를 찾는다. API 이름 또는 시그니처가 바뀌면 안전하게 건너뛰고 오류를 기록한다.
 

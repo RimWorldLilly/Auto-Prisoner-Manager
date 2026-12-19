@@ -65,14 +65,14 @@ internal static class AutoPrisonerManagerLogic
             return false;
         }
 
-        return prisoner.guest.interactionMode == PrisonerInteractionModeDefOf.Release ||
+        return prisoner.guest.ExclusiveInteractionMode == PrisonerInteractionModeDefOf.Release ||
                ShouldPrioritizeRelease(prisoner);
     }
 
     public static bool IsWaitingForGoodwillRelease(Pawn prisoner)
     {
         return prisoner?.guest != null &&
-               prisoner.guest.interactionMode == PrisonerInteractionModeDefOf.Release &&
+               prisoner.guest.ExclusiveInteractionMode == PrisonerInteractionModeDefOf.Release &&
                PotentialGoodwillGain(prisoner) > 0;
     }
 

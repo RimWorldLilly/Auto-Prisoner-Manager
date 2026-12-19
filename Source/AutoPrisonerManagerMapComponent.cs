@@ -88,12 +88,12 @@ public sealed class AutoPrisonerManagerMapComponent : MapComponent
 
             if (bestCandidate == null ||
                 bestCandidate.guest == null ||
-                bestCandidate.guest.interactionMode == PrisonerInteractionModeDefOf.Release)
+                bestCandidate.guest.ExclusiveInteractionMode == PrisonerInteractionModeDefOf.Release)
             {
                 continue;
             }
 
-            bestCandidate.guest.interactionMode = PrisonerInteractionModeDefOf.Release;
+            bestCandidate.guest.SetExclusiveInteraction(PrisonerInteractionModeDefOf.Release);
 
             Log.Message(
                 "[Auto Prisoner Manager] Changed prisoner treatment to Release: " +
@@ -113,7 +113,7 @@ public sealed class AutoPrisonerManagerMapComponent : MapComponent
             pawn.Spawned &&
             pawn.IsPrisonerOfColony &&
             pawn.guest != null &&
-            pawn.guest.interactionMode != PrisonerInteractionModeDefOf.Release &&
+            pawn.guest.ExclusiveInteractionMode != PrisonerInteractionModeDefOf.Release &&
             !AutoPrisonerManagerLogic.ShouldPrioritizeRelease(pawn));
 
         if (!hasPrisonerForSale)

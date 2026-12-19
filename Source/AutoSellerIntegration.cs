@@ -202,9 +202,14 @@ internal static class AutoSellerIntegration
         }
 
         bool changed = false;
-        foreach (Tradeable tradeable in __0)
+        foreach (Tradeable? tradeable in __0)
         {
-            Pawn? prisoner = tradeable?.AnyThing as Pawn;
+            if (tradeable == null)
+            {
+                continue;
+            }
+
+            Pawn? prisoner = tradeable.AnyThing as Pawn;
             if (prisoner == null || !prisoner.IsPrisonerOfColony || tradeable.CountToTransfer >= 0)
             {
                 continue;

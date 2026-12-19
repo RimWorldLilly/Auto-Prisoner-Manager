@@ -56,5 +56,5 @@ Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.16</modVersion>
+  <modVersion>1.1.17</modVersion>
 </ModMetaData>
