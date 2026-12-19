@@ -127,7 +127,7 @@ internal static class AutoPrisonerManagerLogic
                     Log.Warning("[Auto Prisoner Manager] Could not find SettlementUtility.IsPlayerAttackingAnySettlementOf; settlement-attack goodwill restriction could not be checked.");
                 }
 
-                return false;
+                return true;
             }
 
             return method.Invoke(null, new object[] { faction }) is bool result && result;
