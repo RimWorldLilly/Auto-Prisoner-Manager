@@ -2,6 +2,7 @@
 <ModMetaData>
   <name>Auto Prisoner Manager</name>
   <packageId>lilly.autoprisonermanager</packageId>
+  <modIconPath>Lilly_64</modIconPath>
   <author>Lilly</author>
   <supportedVersions>
     <li>1.7</li>
@@ -56,5 +57,5 @@ Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.17</modVersion>
+  <modVersion>1.1.19</modVersion>
 </ModMetaData>

@@ -1,3 +1,6 @@
+v1.1.19
+- Update
+
 v1.1.17
 - [수정] RimWorld 1.7의 공개 GuestTracker API(ExclusiveInteractionMode / SetExclusiveInteraction)를 사용하도록 포로 처우 접근 방식 변경
 - [수정] Auto Seller 거래 목록의 null 가능 Tradeable 항목을 검사해 nullable 경고 보완
