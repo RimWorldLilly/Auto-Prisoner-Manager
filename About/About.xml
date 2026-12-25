@@ -37,7 +37,17 @@ Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
 
 필요 모드: RimWorld 1.7, Harmony, Auto Seller, Auto Seller Plus By Lilly.
 
-소스: https://github.com/RimWorldLilly/Auto-Prisoner-Manager</description>
+소스: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
+
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/main/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/main/LICENSE</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -57,5 +67,5 @@ Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.19</modVersion>
+  <modVersion>1.1.20</modVersion>
 </ModMetaData>
