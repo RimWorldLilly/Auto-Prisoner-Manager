@@ -4,6 +4,7 @@
   <packageId>lilly.autoprisonermanager</packageId>
   <modIconPath>Lilly_64</modIconPath>
   <author>Lilly</author>
+  <url>https://github.com/RimWorldLilly/Auto-Prisoner-Manager</url>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -67,5 +68,5 @@ Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/m
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.20</modVersion>
+  <modVersion>1.1.21</modVersion>
 </ModMetaData>
