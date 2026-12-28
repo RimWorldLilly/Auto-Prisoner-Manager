@@ -8,44 +8,39 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Automatically manages captured prisoners by prioritizing releases that can improve faction goodwill, then using Auto Seller rules for prisoners that provide no goodwill.
+  <description>[한국어]
+Auto Prisoner Manager는 포획한 포로 중 석방으로 세력 우호도를 올릴 수 있는 대상을 먼저 석방하고, 우호도 보상이 없는 포로는 Auto Seller 규칙에 따라 자동 판매를 시도합니다.
 
-Features:
-- Automatically changes a captured prisoner's interaction mode to Release when releasing that prisoner can still increase goodwill with its original faction.
-- Handles one goodwill-release candidate per faction at a time, then checks again after the prisoner actually leaves the map.
-- Accounts for the base-game release goodwill calculation, faction restrictions, current goodwill cap, faction leader bonus, health/bleeding state, and player tending.
-- Keeps prisoners with no release goodwill in custody and uses the existing Auto Seller trading rules when a valid trader is available.
-- Uses Auto Seller's original AI workers when its AI option is enabled; otherwise the optional direct-trade fallback can invoke the configured rules by reflection.
-- Disabling automatic selling blocks prisoner sales through both Auto Seller AI and the direct-trade fallback without disabling ordinary item sales.
-- Prevents Auto Seller from selling prisoners already designated for release.
+[사용 방법]
+1. Harmony, Auto Seller, Auto Seller Plus By Lilly를 모두 설치하고 활성화합니다. 이 모드를 Auto Seller Plus 뒤에 배치합니다.
+2. 옵션 > 모드 설정 > Auto Prisoner Manager에서 우호도 보상 가능 포로 자동 석방을 켭니다.
+3. 우호도 보상이 없는 포로도 판매하려면 Auto Seller 정착지 규칙에서 포로 필터와 판매 수량을 설정합니다. Auto Seller AI를 사용하지 않는 경우 이 모드의 직접 거래 보조 옵션을 켭니다.
+4. 정착지 맵에서 모드가 주기적으로 포로 처우와 거래자를 확인합니다. 석방 대상은 실제로 맵을 떠난 뒤 우호도가 반영되며, 그 다음 포로를 평가합니다.
 
-Requirements: RimWorld 1.7, Harmony, Auto Seller, and Auto Seller Plus By Lilly.
+[설정 및 주의]
+자동 판매 옵션을 끄면 이 모드의 직접 거래와 Auto Seller AI 양쪽에서 포로 판매만 차단합니다. 일반 물품 거래에는 영향을 주지 않습니다. 포로 판매는 Auto Seller의 기존 규칙을 따르며, 거래자가 없거나 해당 규칙이 포로를 허용하지 않으면 판매되지 않습니다. 필요 모드: RimWorld 1.7, Harmony, Auto Seller, Auto Seller Plus By Lilly.
 
-Source: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
+[English]
+Auto Prisoner Manager prioritizes captured prisoners whose release can improve faction goodwill, then attempts to sell prisoners that provide no goodwill through existing Auto Seller rules.
 
-한국어:
-포획한 포로를 자동 관리합니다. 석방으로 원래 세력의 우호도를 올릴 수 있는 포로는 우선 석방 처우로 변경하고, 우호도 보상이 없는 포로는 Auto Seller의 기존 규칙을 사용해 판매를 시도합니다.
+[How to use]
+1. Install and enable Harmony, Auto Seller, and Auto Seller Plus By Lilly. Load this mod after Auto Seller Plus.
+2. Open **Options > Mod Settings > Auto Prisoner Manager** and enable automatic release for prisoners that can provide goodwill.
+3. To sell prisoners that provide no goodwill, configure a prisoner filter and sell amount in the settlement's Auto Seller rules. Enable this mod's direct-trade fallback when Auto Seller AI is not used.
+4. The mod periodically checks prisoner interaction modes and available traders on settlement maps. Goodwill is applied only after the released prisoner actually leaves the map; the next candidate is checked afterward.
 
-주요 기능:
-- 원래 세력과 플레이어 사이에 석방 우호도 증가가 가능한 포로를 자동으로 석방 처우로 변경
-- 실제 석방과 우호도 반영 후 다음 포로를 평가해 세력별 과잉 석방 방지
-- 기본 게임의 건강 상태, 출혈, 정신 상태, 세력 지도자, 플레이어 치료 횟수 및 우호도 제한 반영
-- 석방 우호도가 없는 포로는 수감 상태를 유지하고 거래 가능한 상인이 있을 때 Auto Seller 규칙으로 판매 시도
-- Auto Seller AI 설정이 켜져 있으면 원본 AI 작업 흐름을 사용하고, 꺼져 있으면 직접 거래 보조 설정에 따라 리플렉션 기반 거래 시도
-- 자동 판매를 끄면 Auto Seller AI와 직접 거래 보조 모두에서 포로 판매만 차단하고 일반 물품 거래는 유지
-- 직접 거래 보조 설정은 Auto Seller 자체 AI를 끄지 않으며, 원본 AI가 켜져 있으면 계속 작동
-- 석방 대상으로 지정된 포로가 Auto Seller에게 판매되지 않도록 보호
+[Settings and limitations]
+Disabling automatic selling blocks prisoner sales through both Auto Seller AI and this mod's direct-trade fallback, without affecting ordinary item sales. Sales always follow existing Auto Seller rules; no sale occurs when a trader is unavailable or the rules do not allow prisoners. Requires RimWorld 1.7, Harmony, Auto Seller, and Auto Seller Plus By Lilly.
 
-필요 모드: RimWorld 1.7, Harmony, Auto Seller, Auto Seller Plus By Lilly.
-
-소스: https://github.com/RimWorldLilly/Auto-Prisoner-Manager
+[More details]
+https://github.com/RimWorldLilly/Auto-Prisoner-Manager#readme
 
 [저작권 및 라이선스]
 저작권자: Copyright (C) 2026 Lilly
 라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
 라이선스 전문: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/main/LICENSE
 
-[Copyright &amp; License]
+[Copyright and License]
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/main/LICENSE</description>
@@ -68,5 +63,5 @@ Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/m
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.21</modVersion>
+  <modVersion>1.1.23</modVersion>
 </ModMetaData>
