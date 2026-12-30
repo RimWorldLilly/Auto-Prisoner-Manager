@@ -48,14 +48,20 @@ Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/m
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
+    
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
     </li>
     <li>
       <packageId>Supes.AutoSeller.Core</packageId>
       <displayName>Auto Seller</displayName>
+    
+      <steamWorkshopUrl>steam://url/CommunityFilePage/1440321094</steamWorkshopUrl>
     </li>
     <li>
       <packageId>lilly.autosellerplus</packageId>
       <displayName>Auto Seller Plus By Lilly</displayName>
+    
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3837709762</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>
@@ -63,5 +69,5 @@ Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/m
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.23</modVersion>
+  <modVersion>1.1.24</modVersion>
 </ModMetaData>
