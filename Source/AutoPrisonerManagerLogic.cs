@@ -7,7 +7,6 @@ namespace AutoPrisonerManager;
 
 internal static class AutoPrisonerManagerLogic
 {
-    private const float HealthyBleedRateLimit = 0.001f;
     private static bool settlementAttackLookupWarned;
 
     public static int PotentialGoodwillGain(Pawn prisoner)
@@ -31,17 +30,17 @@ internal static class AutoPrisonerManagerLogic
         int gain = 0;
         if (!prisoner.InMentalState &&
             prisoner.health != null &&
-            prisoner.health.hediffSet.BleedRateTotal < HealthyBleedRateLimit)
+            prisoner.health.hediffSet.BleedRateTotal < AutoPrisonerManagerMod.Settings.HealthyBleedRateLimit)
         {
-            gain += 12;
+            gain += AutoPrisonerManagerMod.Settings.HealthyPrisonerGoodwillGain;
             if (PawnUtility.IsFactionLeader(prisoner))
             {
-                gain += 40;
+                gain += AutoPrisonerManagerMod.Settings.FactionLeaderGoodwillBonus;
             }
         }
 
         int tended = prisoner.mindState?.timesGuestTendedToByPlayer ?? 0;
-        gain += Math.Clamp(tended, 0, 10);
+        gain += Math.Clamp(tended, 0, AutoPrisonerManagerMod.Settings.MaxTendedGoodwillGain);
 
         if (gain <= 0)
         {
