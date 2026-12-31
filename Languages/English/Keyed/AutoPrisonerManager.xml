@@ -4,4 +4,12 @@
   <APM_EnableGoodwillRelease>Automatically set prisoners to Release when release can increase faction goodwill</APM_EnableGoodwillRelease>
   <APM_EnableAutoSeller>Enable Auto Seller prisoner sales (including Auto Seller AI and direct fallback)</APM_EnableAutoSeller>
   <APM_SettingsExplanation>Release uses the normal warden job and goodwill is applied when the prisoner safely leaves the map. Sale uses the current Auto Seller rules and requires a matching prisoner rule and an available trader.</APM_SettingsExplanation>
+  <APM_TimingSettings>Automation timing</APM_TimingSettings>
+  <APM_CheckInterval>Prisoner and trader check interval: {0} ticks</APM_CheckInterval>
+  <APM_TraderRetryDelay>Wait before retrying the same trader: {0} ticks</APM_TraderRetryDelay>
+  <APM_GoodwillSettings>Goodwill release rules</APM_GoodwillSettings>
+  <APM_HealthyBleedRateLimit>Maximum bleeding rate to qualify as healthy: {0}</APM_HealthyBleedRateLimit>
+  <APM_HealthyPrisonerGoodwillGain>Goodwill for releasing a healthy prisoner: {0}</APM_HealthyPrisonerGoodwillGain>
+  <APM_FactionLeaderGoodwillBonus>Additional goodwill for releasing a faction leader: {0}</APM_FactionLeaderGoodwillBonus>
+  <APM_MaxTendedGoodwillGain>Maximum goodwill from player tending: {0}</APM_MaxTendedGoodwillGain>
 </LanguageData>
