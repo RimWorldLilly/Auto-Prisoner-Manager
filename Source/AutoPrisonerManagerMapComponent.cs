@@ -7,8 +7,6 @@ namespace AutoPrisonerManager;
 
 public sealed class AutoPrisonerManagerMapComponent : MapComponent
 {
-    private const int CheckIntervalTicks = 250;
-    private const int TraderRetryDelayTicks = 60000;
 
     private int nextCheckTick;
     private Dictionary<string, int> lastTradeAttemptByTrader = new();
@@ -32,7 +30,7 @@ public sealed class AutoPrisonerManagerMapComponent : MapComponent
             return;
         }
 
-        nextCheckTick = now + CheckIntervalTicks;
+        nextCheckTick = now + AutoPrisonerManagerMod.Settings.CheckIntervalTicks;
 
         if (AutoPrisonerManagerMod.Settings.EnableGoodwillRelease)
         {
@@ -214,13 +212,13 @@ public sealed class AutoPrisonerManagerMapComponent : MapComponent
     private bool WasAttemptedRecently(string key, int now)
     {
         return lastTradeAttemptByTrader.TryGetValue(key, out int lastTick) &&
-               now - lastTick < TraderRetryDelayTicks;
+               now - lastTick < AutoPrisonerManagerMod.Settings.TraderRetryDelayTicks;
     }
 
     private void RemoveExpiredTradeAttempts(int now)
     {
         foreach (string key in lastTradeAttemptByTrader
-                     .Where(pair => now - pair.Value >= TraderRetryDelayTicks)
+                     .Where(pair => now - pair.Value >= AutoPrisonerManagerMod.Settings.TraderRetryDelayTicks)
                      .Select(pair => pair.Key)
                      .ToList())
         {
