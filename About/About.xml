@@ -18,7 +18,7 @@ Auto Prisoner Manager는 포획한 포로 중 석방으로 세력 우호도를 �
 4. 정착지 맵에서 모드가 주기적으로 포로 처우와 거래자를 확인합니다. 석방 대상은 실제로 맵을 떠난 뒤 우호도가 반영되며, 그 다음 포로를 평가합니다.
 
 [설정 및 주의]
-자동 판매 옵션을 끄면 이 모드의 직접 거래와 Auto Seller AI 양쪽에서 포로 판매만 차단합니다. 일반 물품 거래에는 영향을 주지 않습니다. 포로 판매는 Auto Seller의 기존 규칙을 따르며, 거래자가 없거나 해당 규칙이 포로를 허용하지 않으면 판매되지 않습니다. 필요 모드: RimWorld 1.7, Harmony, Auto Seller, Auto Seller Plus By Lilly.
+자동 판매 옵션을 끄면 이 모드의 직접 거래와 Auto Seller AI 양쪽에서 포로 판매만 차단합니다. 일반 물품 거래에는 영향을 주지 않습니다. 검사 주기, 같은 상인 재시도 대기 시간, 건강 판정 출혈 기준, 석방 우호도 보상과 간병 보상 상한은 모드 옵션에서 조정할 수 있습니다. 포로 판매는 Auto Seller의 기존 규칙을 따르며, 거래자가 없거나 해당 규칙이 포로를 허용하지 않으면 판매되지 않습니다. 필요 모드: RimWorld 1.7, Harmony, Auto Seller, Auto Seller Plus By Lilly.
 
 [English]
 Auto Prisoner Manager prioritizes captured prisoners whose release can improve faction goodwill, then attempts to sell prisoners that provide no goodwill through existing Auto Seller rules.
@@ -30,7 +30,7 @@ Auto Prisoner Manager prioritizes captured prisoners whose release can improve f
 4. The mod periodically checks prisoner interaction modes and available traders on settlement maps. Goodwill is applied only after the released prisoner actually leaves the map; the next candidate is checked afterward.
 
 [Settings and limitations]
-Disabling automatic selling blocks prisoner sales through both Auto Seller AI and this mod's direct-trade fallback, without affecting ordinary item sales. Sales always follow existing Auto Seller rules; no sale occurs when a trader is unavailable or the rules do not allow prisoners. Requires RimWorld 1.7, Harmony, Auto Seller, and Auto Seller Plus By Lilly.
+Disabling automatic selling blocks prisoner sales through both Auto Seller AI and this mod's direct-trade fallback, without affecting ordinary item sales. The prisoner check interval, trader retry delay, healthy-bleed threshold, release goodwill rewards, and tending goodwill cap are configurable in Mod Settings. Sales always follow existing Auto Seller rules; no sale occurs when a trader is unavailable or the rules do not allow prisoners. Requires RimWorld 1.7, Harmony, Auto Seller, and Auto Seller Plus By Lilly.
 
 [More details]
 https://github.com/RimWorldLilly/Auto-Prisoner-Manager#readme
@@ -69,5 +69,5 @@ Full license text: https://github.com/RimWorldLilly/Auto-Prisoner-Manager/blob/m
     <li>Supes.AutoSeller.Core</li>
     <li>lilly.autosellerplus</li>
   </loadAfter>
-  <modVersion>1.1.24</modVersion>
+  <modVersion>1.1.31</modVersion>
 </ModMetaData>
