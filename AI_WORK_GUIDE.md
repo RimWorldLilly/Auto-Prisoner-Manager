@@ -12,8 +12,10 @@
 - Assembly: AutoPrisonerManager.dll
 - Namespace: AutoPrisonerManager
 - Harmony ID: lilly.autoprisonermanager
-- 핵심 의존성: Harmony, Auto Seller, Auto Seller Plus By Lilly
-- 현재 모드 버전: 1.1.17
+- 필수 의존성: Harmony
+- 선택 연동: Auto Seller (Package ID: Supes.AutoSeller.Core)
+- Auto Seller Plus By Lilly는 필수 의존성이 아님
+- 현재 모드 버전: 1.1.32
 
 ## 2. 핵심 동작
 
@@ -32,9 +34,9 @@ AutoPrisonerManagerLogic은 플레이어 정착지의 수감 폰을 검사한다
 
 같은 원래 세력의 포로는 한 번에 한 명만 모드가 우선 석방 대상으로 지정한다. 이미 우호도 보상 석방이 진행 중인 폰이 있으면 해당 폰이 맵을 떠난 뒤 다시 평가한다.
 
-### 2.2 Auto Seller 연동
+### 2.2 선택적 Auto Seller 연동
 
-AutoSellerIntegration은 Auto Seller 어셈블리의 RWAutoSell.ASTrade.SetTradables를 Harmony Postfix로 패치한다. 석방 처우인 포로와 우호도 석방 대상 포로는 판매 수량을 0으로 돌리고 통화 수량을 다시 계산한다.
+AutoSellerIntegration은 Auto Seller 어셈블리가 로드된 경우에만 RWAutoSell.ASTrade.SetTradables를 Harmony Postfix로 패치한다. Auto Seller가 없으면 초기화를 조용히 건너뛰며, 이 모드의 필수 기능인 우호도 보상 석방에는 영향을 주지 않는다. 석방 처우인 포로와 우호도 석방 대상 포로는 판매 수량을 0으로 돌리고 통화 수량을 다시 계산한다.
 
 AutoPrisonerManagerMapComponent는 250틱마다 다음을 검사한다.
 
@@ -56,7 +58,7 @@ RimWorld 1.7의 `Pawn_GuestTracker.interactionMode`는 private 필드이므로 �
 
 ### 2.4 외부 API 방어
 
-Auto Seller Plus/Auto Seller는 필수 의존성이지만 거래 메서드는 내부 메서드다. 직접 컴파일 참조하지 않고 런타임 리플렉션으로 메서드와 ASMapComp를 찾는다. API 이름 또는 시그니처가 바뀌면 안전하게 건너뛰고 오류를 기록한다.
+Auto Seller는 선택 연동이며 Auto Seller 어셈블리나 API가 없어도 모드 전체가 초기화된다. 직접 컴파일 참조하지 않고 런타임 리플렉션으로 메서드와 ASMapComp를 찾는다. API 이름 또는 시그니처가 바뀌면 판매 연동만 안전하게 건너뛰고 로그를 기록한다. Auto Seller Plus By Lilly는 이 모드에서 직접 참조하지 않는다.
 
 ## 3. 파일 구조
 
@@ -81,7 +83,8 @@ Auto Seller Plus/Auto Seller는 필수 의존성이지만 거래 메서드는 �
 - Auto Seller 거래를 실행하기 전에 Release 폰을 ASTrade.SetTradables 단계에서 제외한다. 거래가 완료된 뒤 ResolveTrade에서만 차단하면 결제 통화가 남을 수 있다.
 - Auto Seller의 ASTrade.CreateTrade는 현재 규칙 전체를 실행한다. 임의로 호출 범위를 늘리거나 규칙 데이터의 의미를 변경하지 않는다.
 - EnableAutoSeller가 false이면 SetTradables Postfix에서 모든 수감 폰 판매를 차단해 Auto Seller 자체 AI와 직접 거래 보조 모두를 제어한다. 일반 물품 거래는 그대로 둔다.
-- Auto Seller의 리플렉션 대상 이름/시그니처를 바꾸기 전에 현재 Auto-Seller-Plus-By-Lilly 및 AutoSell 저장소 소스를 다시 확인한다.
+- Auto Seller의 리플렉션 대상 이름/시그니처를 바꾸기 전에 현재 Auto Seller 저장소 소스를 다시 확인한다.
+- Auto Seller가 없거나 연동 초기화에 실패해도 우호도 석방 및 모드 옵션 창이 정상 작동하는지 유지한다.
 - MapComponentTick은 플레이어 소유 정착지 맵에서만 처리한다.
 - 소스에서 컴파일 가능해 보이는 것과 실제 RimWorld 1.7 빌드/런타임 검증은 구분한다.
 
@@ -98,6 +101,7 @@ Auto Seller Plus/Auto Seller는 필수 의존성이지만 거래 메서드는 �
 - [ ] Release 설정 대상과 세력별 한 명 처리 검증
 - [ ] 우호도 최대치·영구 적대·숨겨진·패배 세력 예외 검증
 - [ ] 석방 대상 포로가 Auto Seller 거래에서 빠지는지 검증
-- [ ] Auto Seller AI 켬/끔 양쪽에서 규칙 기반 거래 확인
+- [ ] Auto Seller 미설치 상태에서 모드 초기화·설정 UI·우호도 석방 확인
+- [ ] Auto Seller 설치 시 AI 켬/끔 양쪽에서 규칙 기반 거래 확인
 - [ ] 영어·한국어 번역 파일 동기화
 - [ ] 실제 빌드/게임 테스트 여부를 구분해 기록

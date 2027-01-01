@@ -37,7 +37,7 @@ public sealed class AutoPrisonerManagerMapComponent : MapComponent
             UpdateGoodwillReleaseTreatments();
         }
 
-        if (AutoPrisonerManagerMod.Settings.EnableAutoSeller)
+        if (AutoPrisonerManagerMod.Settings.EnableAutoSeller && AutoSellerIntegration.IsAvailable)
         {
             TryAutomaticSale(now);
         }

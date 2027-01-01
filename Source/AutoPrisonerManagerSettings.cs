@@ -57,9 +57,16 @@ public sealed class AutoPrisonerManagerSettings : ModSettings
 
         listing.GapLine();
 
-        listing.CheckboxLabeled(
-            "APM_EnableAutoSeller".Translate(),
-            ref EnableAutoSeller);
+        if (AutoSellerIntegration.IsAvailable)
+        {
+            listing.CheckboxLabeled(
+                "APM_EnableAutoSeller".Translate(),
+                ref EnableAutoSeller);
+        }
+        else
+        {
+            listing.Label("APM_AutoSellerUnavailable".Translate());
+        }
 
         listing.GapLine();
         listing.Label("APM_TimingSettings".Translate());

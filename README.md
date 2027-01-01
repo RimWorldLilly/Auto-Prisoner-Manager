@@ -27,10 +27,12 @@ RimWorld 1.7 전용 포로 자동 석방 및 Auto Seller 연동 모드입니다.
 
 - RimWorld 1.7
 - Harmony (Workshop ID: 2009463077)
-- Auto Seller (Package ID: Supes.AutoSeller.Core, Workshop ID: 1440321094)
-- Auto Seller Plus By Lilly (Package ID: lilly.autosellerplus)
 
-Auto Seller Plus By Lilly를 통해 Auto Seller가 함께 설치되므로, 세 모드가 활성화되어 있어야 합니다. 로드 순서는 Harmony, Auto Seller, Auto Seller Plus, Auto Prisoner Manager 순서입니다.
+## 선택 연동: Auto Seller
+
+- Auto Seller (Package ID: Supes.AutoSeller.Core, Workshop ID: 1440321094)
+
+Auto Seller는 자동 판매 기능을 사용할 때만 필요한 선택 모드입니다. 설치되어 있지 않아도 우호도 보상 포로 자동 석방과 나머지 포로 관리 기능은 정상 작동합니다. Auto Seller가 감지되고 연동 초기화에 성공한 경우에만 자동 판매 설정이 표시됩니다. Auto Seller Plus By Lilly는 이 모드의 필수 의존성이 아닙니다. Auto Seller를 함께 사용하는 경우 로드 순서는 Harmony, Auto Seller, Auto Prisoner Manager 순서입니다.
 
 ## 설정
 
@@ -45,7 +47,7 @@ Auto Seller Plus By Lilly를 통해 Auto Seller가 함께 설치되므로, 세 �
 
 - 포로 처우 및 판매 가능 거래자는 정착지 맵에서 250틱 간격으로 확인합니다.
 - 거래 시도 기록은 세이브에 저장되며, 같은 거래자에게 반복 거래를 시도하지 않도록 60,000틱 동안 대기합니다.
-- Auto Seller 내부 메서드를 찾지 못하거나 해당 모드의 API가 변경되면 판매 연동을 중단하고 로그에 경고합니다. 게임 로딩이나 세이브를 중단시키지 않습니다. 석방 우호도 판정에 필요한 정착지 공격 여부를 확인하지 못하는 경우에는 잘못된 석방을 피하기 위해 해당 후보를 제외합니다.
+- Auto Seller가 설치되어 있지 않으면 판매 연동만 건너뛰며, 포로 석방 처리는 계속 진행됩니다. Auto Seller 내부 메서드를 찾지 못하거나 해당 모드의 API가 변경되면 판매 연동을 중단하고 로그에 경고합니다. 게임 로딩이나 세이브를 중단시키지 않습니다. 석방 우호도 판정에 필요한 정착지 공격 여부를 확인하지 못하는 경우에는 잘못된 석방을 피하기 위해 해당 후보를 제외합니다.
 - Auto Seller의 기존 규칙 전체를 실행하므로, 거래 시점에 해당 정착지 규칙이 지정한 다른 물품도 함께 거래될 수 있습니다. 이 모드가 임의로 물품 규칙을 바꾸지는 않습니다.
 - 우호도는 기본 게임과 마찬가지로 포로가 실제로 안전하게 맵을 떠날 때 반영됩니다. 처우 변경 순간에 우호도가 바로 오르지는 않습니다.
 
